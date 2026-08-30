@@ -1,0 +1,10 @@
+# Ignore everything by default; allow only the tracked analysis files.
+/*
+!/*.py
+!/*.csv
+!/README.md
+!/.gitignore
+
+# Python
+__pycache__/
+*.pyc
