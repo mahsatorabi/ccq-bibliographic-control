@@ -2,7 +2,8 @@
 /*
 !/*.py
 !/*.csv
-!/README.md
+!/*.md
+!/requirements.txt
 !/.gitignore
 
 # Python

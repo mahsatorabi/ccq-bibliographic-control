@@ -124,15 +124,20 @@ def run_analysis(target: str, title: str):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(6.5, 5.5))
+    import textwrap
+    fig, ax = plt.subplots(figsize=(6.8, 6.0))
     ConfusionMatrixDisplay.from_predictions(
         best[5], best[6], labels=classes, normalize="true", ax=ax,
         cmap="Blues", values_format=".2f")
-    ax.set_title(f"Discourse distinctiveness: {title} "
-                 f"(macro-F1={best[3]:.2f})")
+    wrapped = textwrap.fill(
+        f"Discourse distinctiveness: {title} (macro-F1={best[3]:.2f})",
+        width=42,
+    )
+    ax.set_title(wrapped, fontsize=11, pad=10)
+    plt.setp(ax.get_xticklabels(), rotation=30, ha="right")
     fig.tight_layout()
     fname = f"classifier_{target}.png"
-    fig.savefig(PREPROCESSED / fname, dpi=150)
+    fig.savefig(PREPROCESSED / fname, dpi=200, bbox_inches="tight")
     plt.close(fig)
 
     report = {

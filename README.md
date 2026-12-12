@@ -36,7 +36,20 @@ analytical eras are documented in the manuscript (Tables 1-2).
 ## Requirements
 
 - Python 3.11
-- gensim, spaCy (`en_core_web_sm`), scikit-learn, xgboost, shap, pandas, numpy
+- Install Python packages from `requirements.txt`:
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+```
+
+- **XGBoost / OpenMP:** `xgboost` needs a system OpenMP runtime in addition to
+  the Python package (for example, `libomp` via Homebrew on macOS, or a Visual
+  C++ / OpenMP redistributable on Windows). Without it, `import xgboost` may fail
+  even after a successful `pip install`.
 - Data: `data.csv` in the repository root
 
 ## Pipeline
@@ -53,6 +66,10 @@ python eraclassifier.py
 python citations.py
 ```
 
+## Archive
+
+Public release: https://doi.org/10.5281/zenodo.23543365
+
 ## License
 
 Reuse of the analysis scripts is permitted with attribution to the authors.
@@ -62,4 +79,4 @@ The underlying Scopus data remains subject to Elsevier's export terms of use.
 
 Torabi, Sangari & Baghmohammad. *Forty-five years of bibliographic control:
 topics, conceptual drift, and impact in Cataloging & Classification
-Quarterly.* Manuscript submitted to *Cataloging & Classification Quarterly*.
+Quarterly.* Forthcoming in *Cataloging & Classification Quarterly*.
